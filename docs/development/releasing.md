@@ -32,8 +32,8 @@ How a version of PC Companion goes from `main` to a published GitHub release, an
    - Compare each installer's `Get-FileHash` with `SHA256SUMS.txt`.
    - Check each file's attestation: `gh attestation verify <file> -R Lazyb0y/pc-companion`.
    - Run `scripts\verify.ps1` on the pushed commit.
-   - Run every Sandbox group on the downloaded installer: `scripts\sandbox-test.ps1 -Msi <folder>\PCCompanion-0.1.0-x64.msi`; see [Testing](testing.md#testing-in-windows-sandbox).
-   - By hand, once: install it, upgrade to it from the previous release, and uninstall it.
+   - Run every Sandbox group on the downloaded installer: `scripts\sandbox-test.ps1 -Msi <folder>\PCCompanion-0.1.0-x64.msi`. Its Upgrade group upgrades to it from the latest published release, just for you and for all users; see [Testing](testing.md#testing-in-windows-sandbox).
+   - By hand, once, on a PC rather than in Windows Sandbox: install it, upgrade to it from the previous release, and uninstall it.
 5. Rewrite the generated list of pull requests into these sections, and remove the comment at the top:
    - highlights;
    - a section for each feature, with its changes and fixes, each a sentence that ends with its pull request, such as "Added Keep displays on in #77";

@@ -14,6 +14,10 @@ For a group that needs a test SFTP server, as RemoteFolders does, it downloads O
 from GitHub the first time, checks its SHA-256 and keeps it in TestResults\openssh. The Sandbox
 gets a copy and still has no networking.
 
+For a group that upgrades from the previous release, as Upgrade does, it downloads that release's
+installer for this PC's architecture from GitHub the first time, checks it against the release's
+SHA256SUMS.txt and keeps both in TestResults\releases. The Sandbox gets a copy.
+
 Needs the Windows Sandbox feature. Only one Sandbox can run at a time. Keep the Sandbox window open
 and the mouse outside it: some checks move the pointer inside the Sandbox, which doesn't work while
 the window is minimized.
@@ -30,6 +34,11 @@ Uses the installer that is already built.
 Checks this installer instead of building one, such as an installer downloaded from a draft
 release. It must be for this PC's architecture. The Sandbox gets a copy of it without the mark
 Windows puts on downloaded files, so the checks don't stop at Windows' security warnings.
+
+.PARAMETER UpgradeFrom
+The release Upgrade upgrades from: a published version, such as 0.6.0, or an installer, such as a
+build of an older version. By default, the latest published release, which this script asks
+GitHub for. It mustn't be newer than the installer checked.
 
 .PARAMETER TimeoutMinutes
 How long to wait for the checks to finish: by default 90 minutes, or 120 when Smart App Control isn't
@@ -53,12 +62,16 @@ powershell -ExecutionPolicy Bypass -File scripts\sandbox-test.ps1 -Checks Setup,
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File scripts\sandbox-test.ps1 -Msi $HOME\Downloads\PCCompanion-0.1.0-x64.msi
+
+.EXAMPLE
+powershell -ExecutionPolicy Bypass -File scripts\sandbox-test.ps1 -Checks Upgrade -UpgradeFrom 0.5.0
 #>
 [CmdletBinding()]
 param(
     [string[]] $Checks,
     [switch] $NoBuild,
     [string] $Msi,
+    [string] $UpgradeFrom,
     [int] $TimeoutMinutes,
     [ValidateSet('Off', 'Evaluation', 'On')]
     [string] $SmartAppControl = 'Off'
@@ -100,6 +113,16 @@ $networking = if ($networkGroups.Count -gt 0) { 'Default' } else { 'Disable' }
 $openSshGroups = @(@(if ($groups -eq 'All') { $available } else { $groups -split ',' }) |
     Where-Object { (Get-Content (Join-Path $PSScriptRoot "sandbox\groups\$_.ps1") -TotalCount 5) -contains '# Needs: OpenSSH' })
 $openSshFolder = Join-Path $testResults 'openssh'
+
+# A group that upgrades from the previous release says so with a "# Needs: previous release" line
+# at its top. It gets that release's installer in C:\Test\previous.
+$previousGroups = @(@(if ($groups -eq 'All') { $available } else { $groups -split ',' }) |
+    Where-Object { (Get-Content (Join-Path $PSScriptRoot "sandbox\groups\$_.ps1") -TotalCount 5) -contains '# Needs: previous release' })
+$repository = 'Lazyb0y/pc-companion'
+$releasesFolder = Join-Path $testResults 'releases'
+if ($UpgradeFrom -and $previousGroups.Count -eq 0) {
+    Write-Host 'This run has no group that upgrades from the previous release, such as Upgrade, so -UpgradeFrom does nothing.' -ForegroundColor Yellow
+}
 
 if (-not (Test-Path $sandbox)) {
     throw 'Windows Sandbox is not turned on. Turn on the "Windows Sandbox" Windows feature and restart.'
@@ -256,6 +279,108 @@ if ($openSshGroups.Count -gt 0) {
 "@
 }
 
+function Get-InstallerProperty([string] $Path, [string] $Name) {
+    $installer = New-Object -ComObject WindowsInstaller.Installer
+    $database = Invoke-Com $installer 'OpenDatabase' 'InvokeMethod' @([string] $Path, [int] 0)
+    $view = Invoke-Com $database 'OpenView' 'InvokeMethod' @("SELECT ``Value`` FROM ``Property`` WHERE ``Property``='$Name'")
+    [void] (Invoke-Com $view 'Execute' 'InvokeMethod' $null)
+    $value = Invoke-Com (Invoke-Com $view 'Fetch' 'InvokeMethod' $null) 'StringData' 'GetProperty' @([int] 1)
+    [void] (Invoke-Com $view 'Close' 'InvokeMethod' $null)
+    foreach ($object in $view, $database, $installer) { [void] [System.Runtime.InteropServices.Marshal]::ReleaseComObject($object) }
+    return $value
+}
+
+# Whether a file of a release is there and has the SHA-256 that the release's SHA256SUMS.txt lists.
+function Test-ReleaseFile([string] $Path, [string] $Sums) {
+    if (-not ((Test-Path -LiteralPath $Path) -and (Test-Path -LiteralPath $Sums))) { return $false }
+    $line = Select-String -LiteralPath $Sums -Pattern "^([0-9A-Fa-f]{64}) [ *]$([regex]::Escape((Split-Path -Leaf $Path)))$" | Select-Object -First 1
+    return ($null -ne $line) -and ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -eq $line.Matches[0].Groups[1].Value.ToUpperInvariant())
+}
+
+# A published version's installer for this PC's architecture, downloaded once with its release's
+# SHA256SUMS.txt, and used only if its SHA-256 is the one listed there.
+function Get-ReleaseInstaller([string] $Version) {
+    $folder = Join-Path $releasesFolder "v$Version"
+    $name = "PCCompanion-$Version-$platform.msi"
+    $path = Join-Path $folder $name
+    $sums = Join-Path $folder 'SHA256SUMS.txt'
+    if (-not (Test-ReleaseFile $path $sums)) {
+        Write-Host "Downloading $name from PC Companion $Version's release for $($previousGroups -join ', ')..."
+        New-Item -ItemType Directory -Force -Path $folder | Out-Null
+        $progress = $ProgressPreference
+        $ProgressPreference = 'SilentlyContinue'
+        try {
+            foreach ($file in 'SHA256SUMS.txt', $name) {
+                Invoke-WebRequest -Uri "https://github.com/$repository/releases/download/v$Version/$file" -OutFile (Join-Path $folder $file) -UseBasicParsing
+            }
+        } catch {
+            Remove-Item -LiteralPath $folder -Recurse -Force -ErrorAction SilentlyContinue
+            throw "Can't download $name from PC Companion $Version's release: $($_.Exception.Message)"
+        } finally {
+            $ProgressPreference = $progress
+        }
+        if (-not (Test-ReleaseFile $path $sums)) {
+            Remove-Item -LiteralPath $path -Force
+            throw "The downloaded $name isn't the file its release lists: its SHA-256 isn't the one in SHA256SUMS.txt."
+        }
+    }
+    return $path
+}
+
+# The previous release's installer, for the groups that upgrade from it.
+$previousFolder = Join-Path $testResults 'sandbox-previous'
+if (Test-Path $previousFolder) { Remove-Item -Recurse -Force $previousFolder }
+$previousMapping = ''
+if ($previousGroups.Count -gt 0) {
+    $leaveOut = "or leave out $($previousGroups -join ', ') with -Checks"
+    if ($UpgradeFrom -and (Test-Path -LiteralPath $UpgradeFrom -PathType Leaf)) {
+        $previous = (Resolve-Path -LiteralPath $UpgradeFrom).ProviderPath
+        $previousPlatform = Get-InstallerPlatform $previous
+        if ($previousPlatform -ne $platform) {
+            throw "$previous is an installer for $previousPlatform. This PC needs one for $platform."
+        }
+    } else {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        $release = $UpgradeFrom -replace '^v', ''
+        if (-not $release) {
+            try {
+                $release = (Invoke-RestMethod -Uri "https://api.github.com/repos/$repository/releases/latest" -UseBasicParsing).tag_name -replace '^v', ''
+            } catch {
+                throw "Can't ask GitHub for PC Companion's latest release: $($_.Exception.Message) Give -UpgradeFrom a version downloaded before, which is kept in $releasesFolder, or an installer, $leaveOut."
+            }
+        }
+        if ($release -notmatch '^\d+\.\d+\.\d+$') {
+            throw "-UpgradeFrom takes a published version, such as 0.6.0, or an installer; $UpgradeFrom is neither."
+        }
+        $previous = Get-ReleaseInstaller $release
+    }
+
+    $previousVersion = Get-InstallerProperty $previous 'ProductVersion'
+    $checkedVersion = Get-InstallerProperty $source 'ProductVersion'
+    if ((Get-InstallerProperty $previous 'ProductCode') -eq (Get-InstallerProperty $source 'ProductCode')) {
+        throw "$previous is the installer checked. Give -UpgradeFrom an earlier release, $leaveOut."
+    }
+    if ([version] $previousVersion -gt [version] $checkedVersion) {
+        throw "PC Companion $previousVersion, from $previous, is newer than the installer checked, $checkedVersion, which can't upgrade it. Give -UpgradeFrom an earlier release, $leaveOut."
+    }
+
+    New-Item -ItemType Directory -Force -Path $previousFolder | Out-Null
+    $name = Split-Path -Leaf $previous
+    if ($name -notlike 'PCCompanion-*.msi') { $name = "PCCompanion-$previousVersion-$platform.msi" }
+    $copy = Join-Path $previousFolder $name
+    Copy-Item -LiteralPath $previous -Destination $copy
+    Unblock-File -LiteralPath $copy
+    Write-Host "$($previousGroups -join ', ') upgrades from PC Companion $previousVersion, $previous."
+    $previousMapping = @"
+
+    <MappedFolder>
+      <HostFolder>$(ConvertTo-Xml $previousFolder)</HostFolder>
+      <SandboxFolder>C:\Test\previous</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+"@
+}
+
 Set-Content -Path $configuration -Encoding utf8 -Value @"
 <Configuration>
   <Networking>$networking</Networking>
@@ -279,7 +404,7 @@ Set-Content -Path $configuration -Encoding utf8 -Value @"
       <HostFolder>$(ConvertTo-Xml $results)</HostFolder>
       <SandboxFolder>C:\Test\results</SandboxFolder>
       <ReadOnly>false</ReadOnly>
-    </MappedFolder>$openSshMapping
+    </MappedFolder>$openSshMapping$previousMapping
   </MappedFolders>
   <LogonCommand>
     <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Test\scripts\run-checks.ps1 -Groups $groups -SmartAppControl $SmartAppControl</Command>
