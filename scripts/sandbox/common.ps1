@@ -166,6 +166,7 @@ function Wait-Until([scriptblock] $Condition, [int] $Seconds = 30) {
 }
 
 function Get-Processes([string] $Name) { @(Get-Process -Name $Name -ErrorAction SilentlyContinue) }
+function Get-RunningApp { @(Get-Processes 'PCCompanion') + @(Get-Processes 'PCCompanion.Host') }
 
 function Close-SettingsApp {
     Get-Processes 'PCCompanion' | ForEach-Object { [void] $_.CloseMainWindow() }
@@ -887,6 +888,11 @@ function Write-Settings([string] $Json) {
 function Get-InstalledProducts {
     @(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
         Where-Object { $_.DisplayName -eq 'PC Companion' })
+}
+
+# Files setup couldn't remove or replace while they were in use, left for the next restart.
+function Get-PendingRenames {
+    @((Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' -Name PendingFileRenameOperations -ErrorAction SilentlyContinue).PendingFileRenameOperations | Where-Object { $_ -like '*PCCompanion*' })
 }
 
 # Tries to install another build in the other scope, $Scope, and checks that setup stops and leaves
