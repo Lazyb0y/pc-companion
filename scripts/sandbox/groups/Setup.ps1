@@ -9,11 +9,6 @@ function Open-PCCompanion {
     Start-Process $appExe
     return (Wait-Until { ((Get-Processes 'PCCompanion').Count -eq 1) -and ((Get-Processes 'PCCompanion.Host').Count -eq 1) } 30)
 }
-# Files setup couldn't remove or replace while they were in use, left for the next restart.
-function Get-PendingRenames {
-    @((Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' -Name PendingFileRenameOperations -ErrorAction SilentlyContinue).PendingFileRenameOperations | Where-Object { $_ -like '*PCCompanion*' })
-}
-function Get-RunningApp { @(Get-Processes 'PCCompanion') + @(Get-Processes 'PCCompanion.Host') }
 # Selects OK in a window of Windows Installer, such as its prompt to close programs.
 function Confirm-InstallerPrompt {
     $msiexec = @(Get-Processes 'msiexec' | ForEach-Object { $_.Id })
