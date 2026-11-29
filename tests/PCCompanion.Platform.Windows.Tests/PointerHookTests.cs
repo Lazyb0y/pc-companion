@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Threading;
 using Xunit;
 using static PCCompanion.Platform.Windows.Tests.TestWindows;
@@ -58,6 +60,38 @@ public sealed class PointerHookTests
 
         Assert.False(PointerHook.IsSet);
 
+        using var again = new PointerHook(window);
+        again.Claim(Nowhere);
+        Assert.True(WaitUntil(() => PointerHook.IsSet));
+    }
+
+    [Fact]
+    public void HooksCanComeAndGoOnTwoThreadsAtOnce()
+    {
+        // As when a feature on a thread of its own disposes its hook as another creates one: the
+        // next hook can come while the last one's thread is still ending.
+        var failures = new ConcurrentQueue<Exception>();
+        var threads = Enumerable.Range(0, 2).Select(_ => new Thread(() =>
+        {
+            try
+            {
+                using var threadWindow = new MessageWindow(UniqueClassName());
+                for (var i = 0; i < 100; i++)
+                {
+                    using var hook = new PointerHook(threadWindow);
+                    hook.Claim(Nowhere);
+                }
+            }
+            catch (Exception exception)
+            {
+                failures.Enqueue(exception);
+            }
+        })).ToList();
+        threads.ForEach(thread => thread.Start());
+        threads.ForEach(thread => thread.Join());
+
+        Assert.Empty(failures);
+        using var window = new MessageWindow(UniqueClassName());
         using var again = new PointerHook(window);
         again.Claim(Nowhere);
         Assert.True(WaitUntil(() => PointerHook.IsSet));
