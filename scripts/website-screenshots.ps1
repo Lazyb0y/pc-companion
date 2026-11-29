@@ -7,10 +7,12 @@ and replaces the ones of the pages given in website\images.
 Builds the installer for this PC's architecture, or takes the one given with -Msi, and starts
 Windows Sandbox with networking off. Inside it, scripts\sandbox\website-screenshots.ps1 installs
 PC Companion, turns its features on, and saves each page of the settings app in the light and dark
-themes: Home as the whole window, the other pages cropped to the page itself. The Sandbox window
-closes when it finishes. If every step passed, the screenshots of the pages in -Pages, or of every
-page without it, replace those in website\images; the report and every page's screenshots are also
-in TestResults\website-screenshots. See docs\development\website.md.
+themes: Home as the whole window, the other pages cropped to the page itself. Remote Folders'
+servers are a test SFTP server in the Sandbox, OpenSSH for Windows, which openssh.ps1 downloads
+from GitHub the first time and keeps in TestResults\openssh. The Sandbox window closes when it
+finishes. If every step passed, the screenshots of the pages in -Pages, or of every page without
+it, replace those in website\images; the report and every page's screenshots are also in
+TestResults\website-screenshots. See docs\development\website.md.
 
 Needs the Windows Sandbox feature. Only one Sandbox can run at a time. Keep the Sandbox window open
 and visible until it closes: while it's minimized, it draws nothing, so the screenshots come out
@@ -25,12 +27,12 @@ the website describes. It must be for this PC's architecture.
 
 .PARAMETER Pages
 The pages whose screenshots replace those in website\images, by their names in the settings app's
-navigation pane, such as "System Meters" or "Hot Corners,General". Commit only new or changed
+navigation pane, such as "System Meters" or "Hot Corners & Edges,General". Commit only new or changed
 screenshots, since every version of an image stays in the repository's history. Without -Pages,
 every page's screenshots are replaced, for a full refresh.
 
 .PARAMETER TimeoutMinutes
-How long to wait for the screenshots: by default 15 minutes.
+How long to wait for the screenshots: by default 25 minutes.
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File scripts\website-screenshots.ps1 -Msi $HOME\Downloads\PCCompanion-0.2.0-x64.msi -Pages "System Meters"
@@ -40,7 +42,7 @@ param(
     [switch] $NoBuild,
     [string] $Msi,
     [string[]] $Pages,
-    [int] $TimeoutMinutes = 15
+    [int] $TimeoutMinutes = 25
 )
 
 $ErrorActionPreference = 'Stop'
@@ -104,6 +106,11 @@ Copy-Item -LiteralPath $source -Destination $copy
 Unblock-File -LiteralPath $copy
 Write-Host "Taking the screenshots with $source."
 
+# OpenSSH for Windows, for Remote Folders' test server, downloaded once and used only if it's the
+# file expected.
+$openSshFolder = Join-Path $testResults 'openssh'
+[void] (& (Join-Path $PSScriptRoot 'openssh.ps1') -Folder $openSshFolder -Platform $platform -For "Remote Folders' page")
+
 function ConvertTo-Xml([string] $Text) { [System.Security.SecurityElement]::Escape($Text) }
 
 Set-Content -Path $configuration -Encoding utf8 -Value @"
@@ -118,6 +125,11 @@ Set-Content -Path $configuration -Encoding utf8 -Value @"
     <MappedFolder>
       <HostFolder>$(ConvertTo-Xml (Join-Path $PSScriptRoot 'sandbox'))</HostFolder>
       <SandboxFolder>C:\Test\scripts</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>$(ConvertTo-Xml $openSshFolder)</HostFolder>
+      <SandboxFolder>C:\Test\openssh</SandboxFolder>
       <ReadOnly>true</ReadOnly>
     </MappedFolder>
     <MappedFolder>
@@ -159,10 +171,11 @@ if ((Select-String -Path $report -Pattern '^\[FAIL\]' -Quiet) -or -not (Select-S
     exit 1
 }
 
-# A page's screenshots are named after it: System Meters is system-meters-light.png and -dark.png.
+# A page's screenshots are named after it, with a hyphen for each run of spaces and signs: System
+# Meters is system-meters-light.png and -dark.png, and Hot Corners & Edges hot-corners-edges-light.png.
 $screenshots = @(Get-ChildItem $results -Filter '*.png')
 if ($Pages) {
-    $names = @($Pages -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() -replace ' ', '-' } | Where-Object { $_ })
+    $names = @($Pages -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() -replace '[^a-z0-9]+', '-' } | Where-Object { $_ })
     $taken = @($screenshots | ForEach-Object { $_.BaseName -replace '-(light|dark)$', '' } | Sort-Object -Unique)
     $unknown = @($names | Where-Object { $taken -notcontains $_ })
     if ($unknown) {
