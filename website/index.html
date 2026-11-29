@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <title>PC Companion: useful features from macOS and Linux, on Windows</title>
-  <meta name="description" content="PC Companion is a free, open-source app that brings useful features from macOS, Linux, KDE Plasma and GNOME to Windows, such as Hot Corners, switching between an app's windows, system meters on the taskbar, actions for copied text and proxy profiles.">
+  <meta name="description" content="PC Companion is a free, open-source app that brings useful features from macOS, Linux, KDE Plasma and GNOME to Windows, such as hot corners and edges, tabs for any app's windows, window rules, system meters on the taskbar, SFTP folders in File Explorer and actions for copied text.">
   <link rel="canonical" href="https://lazyb0y.github.io/pc-companion/">
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
@@ -91,19 +91,19 @@
         <article class="feature" aria-labelledby="hot-corners-title">
           <div class="feature-text">
             <p class="eyebrow">Input &amp; Triggers</p>
-            <h3 id="hot-corners-title">Hot Corners</h3>
-            <p>Move the pointer into a corner of the screen to run an action. Inspired by Hot Corners in macOS, the Activities corner in GNOME and screen edges in KDE Plasma.</p>
+            <h3 id="hot-corners-title">Hot Corners &amp; Edges</h3>
+            <p>Move the pointer into a corner or push it against an edge of the screen to run an action, or turn the wheel there to change the volume. Inspired by Hot Corners in macOS, the Activities corner in GNOME and screen edges in KDE Plasma.</p>
             <ul class="points">
-              <li>Show Task View or the desktop, open Start, Search or Notifications, lock the PC, turn off the displays, start the screen saver, or run a program.</li>
-              <li><strong>Keep displays on</strong> holds off the screen saver and the display timeout while the pointer rests in its corner.</li>
-              <li>A short delay, and optionally a key to hold, so corners don't trigger by accident.</li>
-              <li>Corners stay quiet while you drag a window into them, while a game or virtual machine holds the pointer, and while an app is full screen on that display.</li>
-              <li>Turn corners off while apps you choose are in front, and see on the page why a corner did or didn't trigger.</li>
+              <li>Show Task View or the desktop, switch desktops, open Start, Search or Notifications, lock the PC, turn off the displays, start the screen saver, or run a program.</li>
+              <li>Edges trigger only when you push the pointer against them, never while it rests there, as it does on a scroll bar or the taskbar.</li>
+              <li>The wheel on a corner, or on an edge's outermost line of pixels, changes the volume, switches desktops or switches tracks. One pixel inside, the app gets it.</li>
+              <li><strong>Keep displays on</strong> holds off the screen saver and the display timeout while the pointer rests in its corner, and a short delay or a key to hold keeps corners from triggering by accident.</li>
+              <li>Corners and edges stay quiet while you drag a window, while a game or virtual machine holds the pointer, while an app is full screen on that display and while apps you choose are in front, and the page says why one did or didn't trigger.</li>
             </ul>
           </div>
           <div class="shot">
-            <img class="shot-light" src="images/hot-corners-light.png" width="763" height="664" loading="lazy" alt="The Hot Corners page, with an action chosen for each corner of the screen and a key to hold for the bottom-right one.">
-            <img class="shot-dark" src="images/hot-corners-dark.png" width="763" height="664" loading="lazy" alt="The Hot Corners page, with an action chosen for each corner of the screen and a key to hold for the bottom-right one.">
+            <img class="shot-light" src="images/hot-corners-edges-light.png" width="763" height="713" loading="lazy" alt="The Hot Corners &amp; Edges page, with Task View and the volume on the wheel for the top-left corner, Search for the top edge, and Keep displays on for the top-right corner.">
+            <img class="shot-dark" src="images/hot-corners-edges-dark.png" width="763" height="713" loading="lazy" alt="The Hot Corners &amp; Edges page, with Task View and the volume on the wheel for the top-left corner, Search for the top edge, and Keep displays on for the top-right corner.">
           </div>
         </article>
 
@@ -140,6 +140,43 @@
           <div class="shot">
             <img class="shot-light" src="images/input-language-per-app-light.png" width="763" height="708" loading="lazy" alt="The Input Language per App page, with German for Microsoft Edge, English for Windows PowerShell, and other apps remembering their language.">
             <img class="shot-dark" src="images/input-language-per-app-dark.png" width="763" height="708" loading="lazy" alt="The Input Language per App page, with German for Microsoft Edge, English for Windows PowerShell, and other apps remembering their language.">
+          </div>
+        </article>
+
+        <article class="feature feature-reverse" aria-labelledby="shortcuts-and-mouse-buttons-title">
+          <div class="feature-text">
+            <p class="eyebrow">Input &amp; Triggers</p>
+            <h3 id="shortcuts-and-mouse-buttons-title">Shortcuts &amp; Mouse Buttons</h3>
+            <p>Give PC Companion's actions keyboard shortcuts and mouse buttons of your own, such as <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd> to hide the other apps, or the mouse's Forward button to show the next tab. Inspired by the global shortcuts of KDE Plasma and the mouse buttons for Mission Control in macOS.</p>
+            <ul class="points">
+              <li>Actions of Hide Apps, Minimize to Tray, End App, Drop-down Apps, App Windows, Window Tabs, Window Shading, Clipboard Actions and the display and network profiles, and <strong>Lock</strong>, <strong>Turn off displays</strong> and <strong>Start the screen saver</strong>.</li>
+              <li>Press the keys or choose the button: the editor says when Windows, another program or PC Companion already has them.</li>
+              <li>Shortcuts stay on the same keys in every keyboard layout, without a keyboard hook.</li>
+              <li>Back and Forward, alone or with keys, and the middle button with the Windows key. The app under the pointer doesn't get the click, and the buttons pause while an app is full screen.</li>
+              <li>Apps you list keep the keys or the click, and <strong>Shortcuts on other pages</strong> lists every other feature's shortcut.</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <img class="shot-light" src="images/shortcuts-mouse-buttons-light.png" width="763" height="685" loading="lazy" alt="The Shortcuts &amp; Mouse Buttons page, with Ctrl + Alt + H to hide the other apps, Ctrl + Alt + R to roll up the window in front, the Forward button for the next tab, and the Windows logo key with the middle button to choose an app to end.">
+            <img class="shot-dark" src="images/shortcuts-mouse-buttons-dark.png" width="763" height="685" loading="lazy" alt="The Shortcuts &amp; Mouse Buttons page, with Ctrl + Alt + H to hide the other apps, Ctrl + Alt + R to roll up the window in front, the Forward button for the next tab, and the Windows logo key with the middle button to choose an app to end.">
+          </div>
+        </article>
+
+        <article class="feature" aria-labelledby="launcher-actions-title">
+          <div class="feature-text">
+            <p class="eyebrow">Input &amp; Triggers</p>
+            <h3 id="launcher-actions-title">Launcher Actions</h3>
+            <p>Run PC Companion's actions from Start, Windows Search and other launchers, such as "Use Office - Network Profiles" to switch to a network profile, or with a command. Inspired by KRunner in KDE Plasma, the search of GNOME and app actions in Spotlight on macOS.</p>
+            <ul class="points">
+              <li>Each action is an entry in a <strong>PC Companion actions</strong> folder in Start, and new profiles get entries of their own. Choose the features whose actions show.</li>
+              <li><code>PCCompanion.exe --run networkProfiles use Office</code> runs an action from scripts, the Run box, scheduled tasks and desktop shortcuts, and starts PC Companion first when it isn't running. <strong>Copy command</strong> copies each one.</li>
+              <li>An action that can't run, such as one whose feature is off, shows a notification that says why.</li>
+              <li>No plugin for any launcher, and only programs running as you on this PC can ask for an action.</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <img class="shot-light" src="images/launcher-actions-light.png" width="763" height="663" loading="lazy" alt="The Launcher Actions page, with the actions shown in Start, the features whose actions show there, and actions of Hide Apps, Drop-down Apps and Window Shading, each with Copy command.">
+            <img class="shot-dark" src="images/launcher-actions-dark.png" width="763" height="663" loading="lazy" alt="The Launcher Actions page, with the actions shown in Start, the features whose actions show there, and actions of Hide Apps, Drop-down Apps and Window Shading, each with Copy command.">
           </div>
         </article>
 
@@ -215,14 +252,68 @@
           </div>
         </article>
 
-        <article class="feature feature-reverse" aria-labelledby="title-bar-actions-title">
+        <article class="feature feature-reverse" aria-labelledby="window-tabs-title">
+          <div class="feature-text">
+            <p class="eyebrow">Window Management</p>
+            <h3 id="window-tabs-title">Window Tabs</h3>
+            <p>Hold <kbd>Ctrl</kbd> as you drop a window on another window's title bar, and the two become tabs of one group, with a strip of tabs above it, even windows of different apps. Inspired by the window tabs of Fluxbox, Stack &amp; Tile in Haiku and tabs in macOS.</p>
+            <ul class="points">
+              <li>Click a tab, or press <kbd>Windows</kbd> + <kbd>Ctrl</kbd> + <kbd>Page Down</kbd> or <kbd>Page Up</kbd>, to show another tab in the group's place, size and state.</li>
+              <li>Drag a tab along the strip, or off it to leave the group. <kbd>Windows</kbd> + <kbd>Ctrl</kbd> + <kbd>T</kbd> adds the window in front to the group behind it.</li>
+              <li>The taskbar, Alt + Tab and Task View show each group once, and screen readers read the strip as a list of tabs.</li>
+              <li><strong>Keep groups after a restart</strong> groups each group's apps again after PC Companion starts. No window is lost: hidden tabs come back when you turn the feature off, exit or sign out, and after a crash.</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <img class="shot-light" src="images/window-tabs-light.png" width="763" height="639" loading="lazy" alt="The Window Tabs page, with grouping by dropping with Ctrl, the shortcuts to switch and group tabs, and Keep groups after a restart.">
+            <img class="shot-dark" src="images/window-tabs-dark.png" width="763" height="639" loading="lazy" alt="The Window Tabs page, with grouping by dropping with Ctrl, the shortcuts to switch and group tabs, and Keep groups after a restart.">
+          </div>
+        </article>
+
+        <article class="feature" aria-labelledby="window-rules-title">
+          <div class="feature-text">
+            <p class="eyebrow">Window Management</p>
+            <h3 id="window-rules-title">Window Rules</h3>
+            <p>Rules that act on an app's windows as they open: the display and place they open at, maximized or minimized, and on top, translucent, off the taskbar or in a tab group. Inspired by the window rules of KDE Plasma and of tiling window managers for Linux.</p>
+            <ul class="points">
+              <li>Put a window on the main display, the one with the pointer or one you choose, at a half, a quarter, the center, a place of your own or <strong>Where I last put it</strong>.</li>
+              <li>Keep it on top, give it an opacity from 20% to 90%, keep it off the taskbar and Alt + Tab, or open it as a tab of another app's window.</li>
+              <li>A rule names an app, and can also match a window's title or class. <strong>Pick a window</strong> fills one in from an open window, and <strong>Apply now</strong> applies it to the windows already open.</li>
+              <li>Places are parts of the display, so they still fit after a change of scale, and windows get back what they had when a rule or the feature is turned off.</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <img class="shot-light" src="images/window-rules-light.png" width="763" height="712" loading="lazy" alt="The Window Rules page, with rules that open Windows PowerShell on the right half, Microsoft Edge maximized, and Task Manager on top at 90% opacity.">
+            <img class="shot-dark" src="images/window-rules-dark.png" width="763" height="712" loading="lazy" alt="The Window Rules page, with rules that open Windows PowerShell on the right half, Microsoft Edge maximized, and Task Manager on top at 90% opacity.">
+          </div>
+        </article>
+
+        <article class="feature feature-reverse" aria-labelledby="window-shading-title">
+          <div class="feature-text">
+            <p class="eyebrow">Window Management</p>
+            <h3 id="window-shading-title">Window Shading</h3>
+            <p>Roll a window up to its title bar to see and use what's behind it, and roll it down again. Inspired by window shading in KDE Plasma and the collapse box of classic Mac OS.</p>
+            <ul class="points">
+              <li>Roll windows up with a middle-click or the wheel on the title bar, with Title Bar Actions, or with a shortcut or mouse button of Shortcuts &amp; Mouse Buttons.</li>
+              <li>A strip with a picture of the window's title bar takes its place, also for browsers, File Explorer and Settings. Click it, or turn the wheel down on it, to roll the window down, and drag it to move it.</li>
+              <li><strong>Keep on top while rolled up</strong>, and <strong>Hover to roll down</strong> while the pointer rests on the strip.</li>
+              <li>The window is only minimized, so it stays on the taskbar and in Alt + Tab, and every one rolls down when PC Companion exits.</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <img class="shot-light" src="images/window-shading-light.png" width="763" height="706" loading="lazy" alt="The Window Shading page, with how to roll windows up, Keep on top while rolled up, and Hover to roll down with its times.">
+            <img class="shot-dark" src="images/window-shading-dark.png" width="763" height="706" loading="lazy" alt="The Window Shading page, with how to roll windows up, Keep on top while rolled up, and Hover to roll down with its times.">
+          </div>
+        </article>
+
+        <article class="feature" aria-labelledby="title-bar-actions-title">
           <div class="feature-text">
             <p class="eyebrow">Window Management</p>
             <h3 id="title-bar-actions-title">Title Bar Actions</h3>
             <p>Middle-click a window's title bar to minimize it or send it to the back, or turn the wheel there to make it see-through, in any app. Inspired by the title-bar actions of KDE Plasma, GNOME, Xfce and Cinnamon.</p>
             <ul class="points">
-              <li>Middle-click, <kbd>Shift</kbd> + middle-click and <kbd>Ctrl</kbd> + middle-click can each minimize the window, send it to the back, send it to the tray or hide its app.</li>
-              <li>The wheel, or <kbd>Ctrl</kbd> + wheel, changes the window's opacity in 10% steps, from 20% to 100%.</li>
+              <li>Middle-click, <kbd>Shift</kbd> + middle-click and <kbd>Ctrl</kbd> + middle-click can each minimize the window, send it to the back, send it to the tray, hide its app, roll it up, add it to the tab group behind it or take it out of its group.</li>
+              <li>The wheel, or <kbd>Ctrl</kbd> + wheel, changes the window's opacity in 10% steps, from 20% to 100%, or rolls the window up.</li>
               <li>Only the title bar counts, so tabs and buttons keep their clicks, and apps that draw their own title bars, such as Edge and File Explorer, work too. Apps you list, such as Firefox, keep all their title-bar clicks.</li>
               <li>No window stays see-through: exiting, turning the feature off and a crash make every window opaque again.</li>
             </ul>
@@ -233,7 +324,7 @@
           </div>
         </article>
 
-        <article class="feature" aria-labelledby="end-app-title">
+        <article class="feature feature-reverse" aria-labelledby="end-app-title">
           <div class="feature-text">
             <p class="eyebrow">Window Management</p>
             <h3 id="end-app-title">End App</h3>
@@ -251,7 +342,7 @@
           </div>
         </article>
 
-        <article class="feature feature-reverse" aria-labelledby="system-meters-title">
+        <article class="feature" aria-labelledby="system-meters-title">
           <div class="feature-text">
             <p class="eyebrow">Desktop</p>
             <h3 id="system-meters-title">System Meters</h3>
@@ -269,7 +360,7 @@
           </div>
         </article>
 
-        <article class="feature" aria-labelledby="dynamic-wallpaper-title">
+        <article class="feature feature-reverse" aria-labelledby="dynamic-wallpaper-title">
           <div class="feature-text">
             <p class="eyebrow">Desktop</p>
             <h3 id="dynamic-wallpaper-title">Dynamic Wallpaper</h3>
@@ -287,7 +378,7 @@
           </div>
         </article>
 
-        <article class="feature feature-reverse" aria-labelledby="clipboard-actions-title">
+        <article class="feature" aria-labelledby="clipboard-actions-title">
           <div class="feature-text">
             <p class="eyebrow">Clipboard &amp; Text</p>
             <h3 id="clipboard-actions-title">Clipboard Actions</h3>
@@ -306,7 +397,7 @@
           </div>
         </article>
 
-        <article class="feature" aria-labelledby="middle-click-paste-title">
+        <article class="feature feature-reverse" aria-labelledby="middle-click-paste-title">
           <div class="feature-text">
             <p class="eyebrow">Clipboard &amp; Text</p>
             <h3 id="middle-click-paste-title">Middle-Click Paste</h3>
@@ -324,7 +415,7 @@
           </div>
         </article>
 
-        <article class="feature feature-reverse" aria-labelledby="network-profiles-title">
+        <article class="feature" aria-labelledby="network-profiles-title">
           <div class="feature-text">
             <p class="eyebrow">Network</p>
             <h3 id="network-profiles-title">Network Profiles</h3>
@@ -342,7 +433,7 @@
           </div>
         </article>
 
-        <article class="feature" aria-labelledby="folder-rules-title">
+        <article class="feature feature-reverse" aria-labelledby="folder-rules-title">
           <div class="feature-text">
             <p class="eyebrow">Files</p>
             <h3 id="folder-rules-title">Folder Rules</h3>
@@ -360,7 +451,7 @@
           </div>
         </article>
 
-        <article class="feature feature-reverse" aria-labelledby="drive-actions-title">
+        <article class="feature" aria-labelledby="drive-actions-title">
           <div class="feature-text">
             <p class="eyebrow">Files</p>
             <h3 id="drive-actions-title">Drive Actions</h3>
@@ -375,6 +466,24 @@
           <div class="shot">
             <img class="shot-light" src="images/drive-actions-light.png" width="763" height="703" loading="lazy" alt="The Drive Actions page, with Camera cards, which imports photos from DCIM into Pictures, sorted by year and month, as soon as a card is connected, and ejects the card when done.">
             <img class="shot-dark" src="images/drive-actions-dark.png" width="763" height="703" loading="lazy" alt="The Drive Actions page, with Camera cards, which imports photos from DCIM into Pictures, sorted by year and month, as soon as a card is connected, and ejects the card when done.">
+          </div>
+        </article>
+
+        <article class="feature feature-reverse" aria-labelledby="remote-folders-title">
+          <div class="feature-text">
+            <p class="eyebrow">Files</p>
+            <h3 id="remote-folders-title">Remote Folders</h3>
+            <p>Open the files on your SFTP servers from File Explorer, as if they were on your PC. Each server gets a folder in File Explorer's navigation pane, a file downloads when a program opens it, and your changes go back to the server. Inspired by the remote folders of KDE Plasma and GNOME, and by online-only files in macOS.</p>
+            <ul class="points">
+              <li>Files stay online only until you open them, with File Explorer's <strong>Always keep on this device</strong> and <strong>Free up space</strong>, and the files you opened still work while the server can't be reached.</li>
+              <li>A file you save goes to the server once it's closed, and new folders, renames, moves and deletes go too. A file changed on both sides keeps both versions.</li>
+              <li>Sign in with a password or an SSH key file. PC Companion signs in only once you've checked the server's key, and keeps passwords in Windows Credential Manager.</li>
+              <li>No driver and no admin rights, and the logs hold no server addresses, user names or file names.</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <img class="shot-light" src="images/remote-folders-light.png" width="763" height="723" loading="lazy" alt="The Remote Folders page, with a Projects and a Photos server, both connected, and where their folders are.">
+            <img class="shot-dark" src="images/remote-folders-dark.png" width="763" height="723" loading="lazy" alt="The Remote Folders page, with a Projects and a Photos server, both connected, and where their folders are.">
           </div>
         </article>
 
@@ -438,15 +547,15 @@
         <ul class="cards">
           <li class="card">
             <h3>No data collected</h3>
-            <p>No telemetry, analytics, ads or accounts. PC Companion uploads nothing.</p>
+            <p>No telemetry, analytics, ads or accounts. PC Companion uploads nothing but the files you save to your own servers with Remote Folders.</p>
           </li>
           <li class="card">
             <h3>Stays on your PC</h3>
             <p>Your settings, logs and the features' history, such as Folder Rules' undo list, are kept in <code>%LOCALAPPDATA%\<wbr>PCCompanion</code>. Logs leave your PC only if you share them.</p>
           </li>
           <li class="card">
-            <h3>One connection</h3>
-            <p>Once a day, the update check asks GitHub for the latest release. The request is the same for everyone, and you can turn it off.</p>
+            <h3>Only the connections needed</h3>
+            <p>Once a day, the update check asks GitHub for the latest release. The request is the same for everyone, and you can turn it off. Remote Folders connects only to the servers you add.</p>
           </li>
           <li class="card">
             <h3>Open source</h3>
