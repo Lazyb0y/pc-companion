@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Drawing;
+using System.Globalization;
 using System.Threading;
 using Windows.Win32;
 using Windows.Win32.Foundation;
@@ -16,7 +17,8 @@ namespace PCCompanion.Platform.Windows;
 /// hook runs on a thread of its own, is set only while some hook has a claim, and only compares
 /// events with the claims there. Windows gives it no input while an app running as administrator
 /// is in front, unless this process runs as administrator too. The first hook starts the thread
-/// and the last one disposed ends it.
+/// and the last one disposed ends it; a hook that comes while that thread is still ending starts
+/// another.
 /// </summary>
 public sealed class PointerHook : IDisposable
 {
@@ -114,12 +116,12 @@ public sealed class PointerHook : IDisposable
         private static Claims s_claims = Claims.None;
         private static PointerHook[] s_hooks = [];
         private static HookThread? s_thread;
-        private static volatile bool s_isSet;
+        private static int s_threads;
 
         // Lives as long as the process, so what the hook did stays known while its thread restarts.
         public static PointerKeeper Keeper { get; } = new();
 
-        public static bool IsSet => s_isSet;
+        public static bool IsSet => Volatile.Read(ref s_thread)?.IsSet == true;
 
         public static void Add(PointerHook hook)
         {
@@ -142,6 +144,7 @@ public sealed class PointerHook : IDisposable
                 {
                     ending = s_thread;
                     s_thread = null;
+                    ending?.Retire();
                 }
             }
 
@@ -189,6 +192,8 @@ public sealed class PointerHook : IDisposable
             private readonly HOOKPROC _procedure;
             private readonly Thread _thread;
             private volatile MessageWindow? _window;
+            private volatile bool _isSet;
+            private volatile bool _retired;
             private UnhookWindowsHookExSafeHandle? _hook;
             private Exception? _startFailure;
 
@@ -196,9 +201,12 @@ public sealed class PointerHook : IDisposable
             {
                 _procedure = OnHook;
 
+                // The next thread can start before this one has ended, so each has a class name of its own.
+                var className = WindowClassName + "." + Interlocked.Increment(ref s_threads).ToString(CultureInfo.InvariantCulture);
+
                 // A background thread, so one that doesn't end doesn't keep the process running.
                 using var ready = new ManualResetEventSlim();
-                _thread = new Thread(() => Run(ready)) { IsBackground = true, Name = "Pointer hook" };
+                _thread = new Thread(() => Run(ready, className)) { IsBackground = true, Name = "Pointer hook" };
                 _thread.Start();
                 ready.Wait();
                 if (_startFailure is not null)
@@ -207,7 +215,14 @@ public sealed class PointerHook : IDisposable
                 }
             }
 
+            public bool IsSet => _isSet;
+
             public void Request(Action<HookThread> request) => _window?.BeginInvoke(() => Guard(() => request(this)));
+
+            // Called with the gate held once the last hook is gone. The next thread can serve new hooks
+            // before this one has ended, so from then on this one sets no hook, lets every event
+            // through and tells no hook of a failure.
+            public void Retire() => _retired = true;
 
             public void End()
             {
@@ -221,7 +236,7 @@ public sealed class PointerHook : IDisposable
 
             public void Set()
             {
-                if (_hook is { IsInvalid: false } || Volatile.Read(ref s_claims).Count == 0)
+                if (_retired || _hook is { IsInvalid: false } || Volatile.Read(ref s_claims).Count == 0)
                 {
                     return;
                 }
@@ -234,14 +249,14 @@ public sealed class PointerHook : IDisposable
                     throw new Win32Exception();
                 }
 
-                s_isSet = true;
+                _isSet = true;
             }
 
             public void Unset()
             {
                 _hook?.Dispose();
                 _hook = null;
-                s_isSet = false;
+                _isSet = false;
             }
 
             public void SetAgain()
@@ -250,12 +265,12 @@ public sealed class PointerHook : IDisposable
                 Set();
             }
 
-            private void Run(ManualResetEventSlim ready)
+            private void Run(ManualResetEventSlim ready, string className)
             {
                 MessageWindow window;
                 try
                 {
-                    window = new MessageWindow(WindowClassName);
+                    window = new MessageWindow(className);
                 }
                 catch (Exception exception)
                 {
@@ -304,6 +319,12 @@ public sealed class PointerHook : IDisposable
                 PointerHook[] hooks;
                 lock (Gate)
                 {
+                    // The hooks there are now belong to the next thread.
+                    if (_retired)
+                    {
+                        return;
+                    }
+
                     hooks = s_hooks;
                     Volatile.Write(ref s_claims, Claims.None);
                 }
@@ -317,7 +338,7 @@ public sealed class PointerHook : IDisposable
             // Windows waits for this at every pointer event, so it only compares and posts.
             private unsafe LRESULT OnHook(int code, WPARAM wParam, LPARAM lParam)
             {
-                if (code >= 0 && Input((uint)wParam.Value, ((MSLLHOOKSTRUCT*)lParam.Value)->mouseData) is { } input)
+                if (code >= 0 && !_retired && Input((uint)wParam.Value, ((MSLLHOOKSTRUCT*)lParam.Value)->mouseData) is { } input)
                 {
                     var keep = false;
                     try
