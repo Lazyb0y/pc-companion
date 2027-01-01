@@ -10,11 +10,11 @@
       },
       "CommunityToolkit.WinUI.Controls.SettingsControls": {
         "type": "Direct",
-        "requested": "[8.3.260402-preview2, )",
-        "resolved": "8.3.260402-preview2",
-        "contentHash": "1iz22+d30xXzzZ3O0jFV4W1P8lUYDInjguwKtHCQX+oscKQJnvHO5NJbQK9cDfyBp2I5yIy3srvL1WnC2fM3vQ==",
+        "requested": "[8.3.261208, )",
+        "resolved": "8.3.261208",
+        "contentHash": "FDFAjLbqEhTTkf6NRiqi+GJ19xhFh2LUdq1Fp78zRpMWU6Wj+JTnXo/WHJ/xQCf3N/K9jvVH7NsuIOrjxa3pPg==",
         "dependencies": {
-          "CommunityToolkit.WinUI.Triggers": "8.3.260402-preview2",
+          "CommunityToolkit.WinUI.Triggers": "8.3.261208",
           "Microsoft.WindowsAppSDK.WinUI": "1.8.260204000"
         }
       },
@@ -63,8 +63,8 @@
       },
       "CommunityToolkit.WinUI.Extensions": {
         "type": "Transitive",
-        "resolved": "8.3.260402-preview2",
-        "contentHash": "ac8t6qwRnMEpQj6fz65gj74fMAVRhhP/I4bfvdhYGCKVWpJEPZ7mh4EIod02P0syzkxYrybBp4F89ERdsRxv8A==",
+        "resolved": "8.3.261208",
+        "contentHash": "MxTc3gluEZ5+FG1D5lnSNWSPzp+hjab21Spd8yWPZaU85CgbjkvU5HCqcTSKEH6haiMDLQsQX5JB/PadRJmvLQ==",
         "dependencies": {
           "CommunityToolkit.Common": "8.2.1",
           "Microsoft.WindowsAppSDK.WinUI": "1.8.260204000"
@@ -72,19 +72,19 @@
       },
       "CommunityToolkit.WinUI.Helpers": {
         "type": "Transitive",
-        "resolved": "8.3.260402-preview2",
-        "contentHash": "FwysUKm2kSbRSx+bLrclhEroipx5X2QOXZI3Snvoh4b6B8SE/DTnAIY+6clp6JAerYsHl648+XSmXESdHuzSxg==",
+        "resolved": "8.3.261208",
+        "contentHash": "m7f7bhsoT/5k5Nksur+yp6r6zgg2Jj5HK8y1wCDd8ogKyNJsQIl/ZkDvDiWcfOymlJvbt1puNNCpB56toet/Og==",
         "dependencies": {
-          "CommunityToolkit.WinUI.Extensions": "8.3.260402-preview2",
+          "CommunityToolkit.WinUI.Extensions": "8.3.261208",
           "Microsoft.WindowsAppSDK.WinUI": "1.8.260204000"
         }
       },
       "CommunityToolkit.WinUI.Triggers": {
         "type": "Transitive",
-        "resolved": "8.3.260402-preview2",
-        "contentHash": "oIvjg5HRz7CPHLxZWHODx5cKlYWxwLp0jdGLLqXCG+DcdTA4qdIeFxc3UT8WO3TUMYb3BH1SE/cMmhiEjZC4ZQ==",
+        "resolved": "8.3.261208",
+        "contentHash": "om8eB9mQenxOBP1c6L98J4rgyLEhuH7YyG5UAqIugnqwrockMLWTlXs4OvfXLxKNc6POZce2i+LHWFxJarYWoA==",
         "dependencies": {
-          "CommunityToolkit.WinUI.Helpers": "8.3.260402-preview2",
+          "CommunityToolkit.WinUI.Helpers": "8.3.261208",
           "Microsoft.WindowsAppSDK.WinUI": "1.8.260204000"
         }
       },
@@ -145,7 +145,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "PCCompanion.Core": "[0.6.0, )"
+          "PCCompanion.Core": "[0.7.0, )"
         }
       },
       "pccompanion.localization": {
@@ -164,9 +164,9 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "PCCompanion.Core": "[0.6.0, )",
-          "PCCompanion.Localization": "[0.6.0, )",
-          "PCCompanion.Platform.Windows": "[0.6.0, )"
+          "PCCompanion.Core": "[0.7.0, )",
+          "PCCompanion.Localization": "[0.7.0, )",
+          "PCCompanion.Platform.Windows": "[0.7.0, )"
         }
       },
       "pccompanion.modules.desktop": {
@@ -174,9 +174,9 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "PCCompanion.Core": "[0.6.0, )",
-          "PCCompanion.Localization": "[0.6.0, )",
-          "PCCompanion.Platform.Windows": "[0.6.0, )"
+          "PCCompanion.Core": "[0.7.0, )",
+          "PCCompanion.Localization": "[0.7.0, )",
+          "PCCompanion.Platform.Windows": "[0.7.0, )"
         }
       },
       "pccompanion.modules.display": {
@@ -184,9 +184,9 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "PCCompanion.Core": "[0.6.0, )",
-          "PCCompanion.Localization": "[0.6.0, )",
-          "PCCompanion.Platform.Windows": "[0.6.0, )"
+          "PCCompanion.Core": "[0.7.0, )",
+          "PCCompanion.Localization": "[0.7.0, )",
+          "PCCompanion.Platform.Windows": "[0.7.0, )"
         }
       },
       "pccompanion.modules.files": {
@@ -194,9 +194,9 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "PCCompanion.Core": "[0.6.0, )",
-          "PCCompanion.Localization": "[0.6.0, )",
-          "PCCompanion.Platform.Windows": "[0.6.0, )"
+          "PCCompanion.Core": "[0.7.0, )",
+          "PCCompanion.Localization": "[0.7.0, )",
+          "PCCompanion.Platform.Windows": "[0.7.0, )"
         }
       },
       "pccompanion.modules.input": {
@@ -204,9 +204,9 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "PCCompanion.Core": "[0.6.0, )",
-          "PCCompanion.Localization": "[0.6.0, )",
-          "PCCompanion.Platform.Windows": "[0.6.0, )"
+          "PCCompanion.Core": "[0.7.0, )",
+          "PCCompanion.Localization": "[0.7.0, )",
+          "PCCompanion.Platform.Windows": "[0.7.0, )"
         }
       },
       "pccompanion.modules.network": {
@@ -214,9 +214,9 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "PCCompanion.Core": "[0.6.0, )",
-          "PCCompanion.Localization": "[0.6.0, )",
-          "PCCompanion.Platform.Windows": "[0.6.0, )"
+          "PCCompanion.Core": "[0.7.0, )",
+          "PCCompanion.Localization": "[0.7.0, )",
+          "PCCompanion.Platform.Windows": "[0.7.0, )"
         }
       },
       "pccompanion.modules.windows": {
@@ -224,9 +224,9 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "PCCompanion.Core": "[0.6.0, )",
-          "PCCompanion.Localization": "[0.6.0, )",
-          "PCCompanion.Platform.Windows": "[0.6.0, )"
+          "PCCompanion.Core": "[0.7.0, )",
+          "PCCompanion.Localization": "[0.7.0, )",
+          "PCCompanion.Platform.Windows": "[0.7.0, )"
         }
       },
       "pccompanion.platform.windows": {
